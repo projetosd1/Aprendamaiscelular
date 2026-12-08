@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk - Reclame aqui</title>
+<link rel="stylesheet" href="helpdesk.css">
+</head>
+<body>
+<header><h1>HelpDesk - Chamados</h1></header>
+<div id="aviso" class="aviso"></div>
+<main>
+  <p><a class="btn btn-claro" href="./">← Voltar ao Aprenda+</a></p>
+  <p id="login" class="cartao">Carregando...</p>
+  <div id="app" hidden>
+    <section class="cartao">
+      <h2>Novo chamado</h2>
+      <label for="titulo">Título</label>
+      <input id="titulo" maxlength="100" placeholder="Ex.: A aba de estudos sumiu">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" maxlength="500" placeholder="Explique o problema"></textarea>
+      <label for="prioridade">Prioridade</label>
+      <select id="prioridade"><option value="0">Baixa</option><option value="1" selected>Média</option><option value="2">Alta</option></select>
+      <button class="btn" id="abrir">Abrir chamado</button>
+    </section>
+    <section class="cartao">
+      <div class="topo-lista"><h2>Chamados</h2><button class="btn btn-claro" id="exportar">Exportar CSV</button></div>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Id</th><th>Título</th><th>Descrição</th><th>Prioridade</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient(AM_CONFIG.url, AM_CONFIG.anon);
+const prioridades = ["Baixa", "Média", "Alta"];
+const statusNomes = ["Aberto", "Resolvido"];
+const $ = id => document.getElementById(id);
+let admin = false, tickets = [], tempoAviso;
+
+function esc(texto) {
+  const d = document.createElement("div");
+  d.textContent = texto;
+  return d.innerHTML;
+}
+
+function mostrarAviso(mensagem, tipo) {
+  $("aviso").textContent = mensagem;
+  $("aviso").className = "aviso " + tipo + " visivel";
+  clearTimeout(tempoAviso);
+  tempoAviso = setTimeout(() => $("aviso").classList.remove("visivel"), 3000);
+}
+
+async function carregar() {
+  const { data, error } = await sb.from("tickets").select("*").order("id");
+  if (error) return mostrarAviso("Erro ao carregar: " + error.message, "erro");
+  tickets = data;
+  $("lista").innerHTML = tickets.length ? tickets.map(t => `
+    <tr>
+      <td>${t.id}</td>
+      <td>${esc(t.titulo)}</td>
+      <td>${esc(t.descricao)}</td>
+      <td><span class="badge prio-${t.prioridade}">${prioridades[t.prioridade]}</span></td>
+      <td><span class="badge status-${t.status}">${statusNomes[t.status]}</span></td>
+      <td>${admin ? `<button class="btn btn-claro btn-pequeno" onclick="mudarStatus(${t.id}, ${t.status === 0 ? 1 : 0})">${t.status === 0 ? "Marcar como Resolvido" : "Reabrir"}</button>` : "-"}</td>
+    </tr>`).join("") : '<tr><td colspan="6" class="vazio">Nenhum chamado cadastrado ainda.</td></tr>';
+}
+
+async function mudarStatus(id, status) {
+  const { error } = await sb.from("tickets").update({ status }).eq("id", id);
+  if (error) return mostrarAviso("Erro: " + error.message, "erro");
+  carregar();
+}
+
+$("abrir").onclick = async () => {
+  const titulo = $("titulo").value.trim();
+  const descricao = $("descricao").value.trim();
+  if (titulo === "") return mostrarAviso("Preencha o título.", "erro");
+  const { error } = await sb.from("tickets").insert({ titulo, descricao, prioridade: Number($("prioridade").value) });
+  if (error) return mostrarAviso("Não foi possível abrir o chamado: " + error.message, "erro");
+  $("titulo").value = $("descricao").value = "";
+  mostrarAviso("Chamado aberto com sucesso!", "sucesso");
+  carregar();
+};
+
+$("exportar").onclick = () => {
+  const campo = v => '"' + String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+  const linhas = tickets.map(t => [t.id, campo(t.titulo), campo(t.descricao), prioridades[t.prioridade], statusNomes[t.status], new Date(t.data_criacao).toLocaleString("pt-BR")].join(";"));
+  const csv = "\uFEFF" + ["Id;Titulo;Descricao;Prioridade;Status;DataCriacao", ...linhas].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "chamados.csv";
+  a.click();
+};
+
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    $("login").innerHTML = 'Entre na sua conta no <a href="./">Aprenda+</a> para abrir um chamado.';
+    return;
+  }
+  const { data } = await sb.from("profiles").select("role").eq("id", session.user.id).single();
+  admin = data?.role === "admin";
+  $("login").hidden = true;
+  $("app").hidden = false;
+  carregar();
+})();
+</script>
+</body>
+</html>
