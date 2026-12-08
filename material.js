@@ -33,6 +33,10 @@ function analisar(texto,fora){
 }
 
 renderStudy=m=>{
+  if(document.body.classList.contains('orientadora')){
+    document.getElementById('studyCard').innerHTML=`<h3>${esc(m.topic)}</h3><p class="small muted">${esc(m.subject||'Sem matéria')} · ${esc(m.kind||'')}</p><div class="studybox">${esc(m.content)}</div><h3>Flashcards criados</h3>${(m.cards||[]).map(c=>`<div class="q"><b>${esc(c.q)}</b><p>${esc(c.a)}</p></div>`).join('')||'<div class="empty">Nenhum flashcard criado.</div>'}`;
+    return;
+  }
   if(atual!==m.id){atual=m.id;modo='resumo'}
   const el=document.getElementById('studyCard'),fora=new Set(m.ocultas||[]),d=analisar(m.content,fora);
   const apagar=async k=>{m.ocultas=[...fora.add(k)];await putMaterial(m)};
