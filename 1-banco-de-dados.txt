@@ -1,0 +1,15 @@
+create table profiles(id uuid primary key references auth.users on delete cascade, email text, name text, role text default 'student', monthly_limit int default 30);
+create table materials(id text primary key, user_id uuid not null default auth.uid() references auth.users on delete cascade, data jsonb not null, updated timestamptz default now());
+create table attempts(id bigint generated always as identity primary key, user_id uuid not null default auth.uid(), subject text, correct boolean, created timestamptz default now());
+create table usage(id bigint generated always as identity primary key, user_id uuid not null, month text, created timestamptz default now());
+create function is_admin() returns boolean language sql security definer set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and role='admin') $$;
+create function handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into profiles(id,email,name) values(new.id,new.email,split_part(new.email,'@',1)); return new; end $$;
+create trigger on_signup after insert on auth.users for each row execute function handle_new_user();
+alter table profiles enable row level security; alter table materials enable row level security; alter table attempts enable row level security; alter table usage enable row level security;
+create policy "ver perfil" on profiles for select using (id=auth.uid() or is_admin());
+create policy "materiais proprios" on materials for all using (user_id=auth.uid()) with check (user_id=auth.uid());
+create policy "ver tentativas" on attempts for select using (user_id=auth.uid() or is_admin());
+create policy "registrar tentativa" on attempts for insert with check (user_id=auth.uid());
+create policy "ver uso" on usage for select using (user_id=auth.uid() or is_admin());
+-- Depois de criar sua conta no app, torne-se admin:
+-- update profiles set role='admin' where email='SEU_EMAIL';

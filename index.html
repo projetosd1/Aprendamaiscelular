@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6757c8">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="192.png"><title>Aprenda+ | Seu espaço de estudos</title>
+<style>
+:root{--bg:#f7f6fc;--paper:#fff;--ink:#242238;--muted:#77748d;--line:#e9e6f2;--primary:#6757c8;--primary2:#eeeafd;--green:#23865d;--red:#b84d5a;--shadow:0 10px 30px rgba(39,30,83,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(120deg,#5749b7,#8678df);color:white;padding:26px max(20px,calc((100% - 1120px)/2)) 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff25;display:grid;place-items:center;font-size:24px}.brand h1{margin:0;font-size:25px;letter-spacing:-.7px}.brand p{margin:1px 0 0;color:#e7e2ff;font-size:13px}.header-note{font-size:12px;color:#eeeaff;text-align:right}
+main{max-width:1120px;margin:24px auto;padding:0 20px 60px}
+.tabs{display:flex;gap:8px;background:#ebe9f5;padding:6px;border-radius:16px;margin-bottom:22px}
+.tab{border:0;background:transparent;color:#625e78;padding:12px 18px;border-radius:12px;font-weight:700;flex:1}.tab.active{background:white;color:var(--primary);box-shadow:0 3px 10px #34276b12}
+.panel{display:none}.panel.active{display:block}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{margin:0 0 5px;font-size:22px;letter-spacing:-.4px}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px}.card h3{margin:0 0 12px;font-size:17px}.muted{color:var(--muted)}.small{font-size:12px}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #dedbea;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6757c81a}
+.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--primary);color:white;font-weight:700}.btn.secondary{background:var(--primary2);color:var(--primary)}.btn.ghost{background:#f3f2f8;color:#5e5a72}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drop{border:1.5px dashed #c9c3e6;background:#faf9ff;border-radius:15px;padding:19px;text-align:center}.drop strong{display:block}.drop input{max-width:100%;margin-top:10px}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item strong{display:block}.item small{color:var(--muted)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.notice{background:#f5f2ff;border:1px solid #e4defe;border-radius:13px;padding:12px;color:#51458e;font-size:13px}
+.studybox{background:#fbfaff;border:1px solid #e6e1f5;border-radius:16px;padding:18px;white-space:pre-wrap;max-height:440px;overflow:auto}
+.progress{height:8px;background:#eeecf5;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary);width:0}
+.resource{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.resource .ico{width:36px;height:36px;border-radius:11px;background:#f0edff;display:grid;place-items:center;flex:none}.resource a{color:var(--primary);font-weight:700;text-decoration:none}.resource a:hover{text-decoration:underline}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.hidden{display:none!important}.pill{display:inline-block;border-radius:99px;background:#f0edff;color:#6355b5;padding:3px 9px;font-size:11px;font-weight:700}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.header-note{display:none}main{padding:0 13px 40px}.hero{padding:18px}.tabs{gap:4px}.tab{padding:10px 7px;font-size:13px}.item{align-items:flex-start}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">✦</div><div><h1>Aprenda+</h1><p>Seu espaço pessoal de aprendizagem</p></div></div><div class="header-note">Estude no seu ritmo.<br>Revise quantas vezes quiser.</div></div></header>
+<main>
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="professora">📚 Material da professora</button>
+<button class="tab" data-tab="internet">🌐 Aprender pela internet</button>
+</div>
+
+<section class="panel active" id="professora">
+<div class="hero"><h2>Estude com o conteúdo da sua aula</h2><p>Cadastre a matéria, envie slides ou apostilas e organize seus estudos sem acrescentar conteúdo que não esteja no material.</p></div>
+<div class="grid">
+<div>
+<div class="card">
+<h3>1. Adicionar matéria e material</h3>
+<label class="field"><span>Nome da matéria</span><input id="subjectName" placeholder="Ex.: Farmacologia II"></label>
+<label class="field"><span>Assunto / título da aula</span><input id="topicName" placeholder="Ex.: Antidepressivos"></label>
+<div class="drop"><strong>📎 Adicione seus arquivos</strong><div class="muted small">PDF, PowerPoint, Word, TXT ou Markdown</div><input type="file" id="fileInput" multiple accept=".pdf,.pptx,.docx,.txt,.md"></div>
+<label class="field"><span>Ou cole suas anotações / texto da aula</span><textarea id="manualText" placeholder="Cole aqui o conteúdo, anotações ou trechos dos slides..."></textarea></label>
+<div class="notice">O material fica salvo neste dispositivo. Arquivos são processados no navegador; não são enviados para um servidor. Para PDFs, DOCX e PPTX, é necessária conexão na primeira utilização para carregar os leitores.</div>
+<div class="actions" style="margin-top:14px"><button class="btn" id="saveMaterial">Salvar material</button><button class="btn ghost" id="clearForm">Limpar</button></div>
+<div id="saveStatus" class="small muted" style="margin-top:8px" aria-live="polite"></div>
+</div>
+<div class="card">
+<h3>Como funciona</h3>
+<p class="muted">1. Cadastre a matéria e o assunto.<br>2. Envie o PDF ou os slides, ou cole suas anotações.<br>3. Abra o material salvo para ler, dividir em partes e praticar.<br>4. Faça seus próprios flashcards para revisar.</p>
+</div>
+</div>
+<div>
+<div class="card"><h3>2. Minha biblioteca</h3><div id="materialList" class="list"><div class="empty">Seus materiais aparecerão aqui.</div></div></div>
+<div class="card" id="studyCard"><h3>3. Área de estudo</h3><div class="empty">Escolha um material da biblioteca para começar.</div></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="internet">
+<div class="hero"><h2>Aprenda um assunto novo</h2><p>Escolha um tema e encontre materiais de estudo na internet. A plataforma ajuda a organizar a pesquisa e guardar o que você aprender.</p></div>
+<div class="grid">
+<div class="card">
+<h3>Pesquisar assunto</h3>
+<label class="field"><span>Matéria (opcional)</span><input id="webSubject" placeholder="Ex.: Farmacologia"></label>
+<label class="field"><span>Qual assunto você quer aprender?</span><input id="webTopic" placeholder="Ex.: mecanismo de ação dos AINEs"></label>
+<div class="actions"><button class="btn" id="searchWeb">Encontrar fontes</button></div>
+<p class="small muted">A pesquisa abre fontes externas. Você escolhe o que é confiável e pode salvar suas próprias anotações aqui.</p>
+<div id="webResults" style="margin-top:14px"></div>
+</div>
+<div>
+<div class="card">
+<h3>Fontes úteis para Farmácia</h3>
+<div class="resource"><div class="ico">🏛️</div><div><a href="https://bvsalud.org/" target="_blank" rel="noopener">Biblioteca Virtual em Saúde (BVS)</a><div class="small muted">Literatura científica e saúde pública.</div></div></div>
+<div class="resource"><div class="ico">🧪</div><div><a href="https://www.scielo.br/" target="_blank" rel="noopener">SciELO</a><div class="small muted">Artigos científicos em acesso aberto.</div></div></div>
+<div class="resource"><div class="ico">🔬</div><div><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a><div class="small muted">Pesquisas biomédicas e farmacológicas.</div></div></div>
+<div class="resource"><div class="ico">💊</div><div><a href="https://www.gov.br/anvisa/pt-br" target="_blank" rel="noopener">Anvisa</a><div class="small muted">Regulação, medicamentos e segurança sanitária.</div></div></div>
+<div class="resource"><div class="ico">📘</div><div><a href="https://www.msdmanuals.com/pt" target="_blank" rel="noopener">Manuais MSD</a><div class="small muted">Explicações de temas médicos e de saúde.</div></div></div>
+<div class="resource"><div class="ico">🌱</div><div><a href="https://www.fiocruz.br/" target="_blank" rel="noopener">Fiocruz</a><div class="small muted">Conteúdos de saúde, pesquisa e educação.</div></div></div>
+</div>
+<div class="card">
+<h3>Guardar o que aprendeu</h3>
+<label class="field"><span>Título das suas anotações</span><input id="webNoteTitle" placeholder="Ex.: AINEs — resumo da pesquisa"></label>
+<label class="field"><span>Suas anotações ou texto copiado das fontes</span><textarea id="webNoteText" placeholder="Escreva com suas palavras. Você também pode colar um trecho para estudar depois."></textarea></label>
+<button class="btn" id="saveWebNote">Salvar nas minhas anotações</button>
+<div id="webSaveStatus" class="small muted" style="margin-top:8px"></div>
+</div>
+</div>
+</div>
+<div class="card"><h3>Uma dica importante</h3><p class="muted">Para trabalhos e provas de Farmácia, dê preferência a diretrizes oficiais, órgãos reguladores e artigos científicos. Confira a data, os autores e a instituição responsável. A pesquisa na internet complementa o estudo, mas não substitui as orientações da professora nem fontes oficiais atualizadas.</p></div>
+</section>
+<footer>Aprenda+ · Versão inicial para testes · Seus dados ficam salvos na sua conta</footer>
+</main>
+<script>
+const DB_NAME='aprendamais_db', STORE='materials'; let db, currentMaterial=null, currentChunk=0;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allMaterials(){return new Promise((res,rej)=>{const r=tx().getAll();r.onsuccess=()=>res(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>rej(r.error)})}
+function putMaterial(m){return new Promise((res,rej)=>{const r=tx('readwrite').put(m);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function deleteMaterial(id){return new Promise((res,rej)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))}));
+async function loadLib(){const arr=await allMaterials(),el=document.getElementById('materialList');if(!arr.length){el.innerHTML='<div class="empty">Nenhum material cadastrado ainda.</div>';return}el.innerHTML=arr.map(m=>`<div class="item"><div><strong>${esc(m.topic||m.title)}</strong><small>${esc(m.subject||'Sem matéria')} · ${esc(m.kind||'Material')}</small></div><div class="actions"><button class="btn secondary" data-open="${m.id}">Estudar</button><button class="btn danger" data-del="${m.id}" title="Excluir">✕</button></div></div>`).join('');el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openStudy(b.dataset.open));el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este material?')){await deleteMaterial(b.dataset.del);if(currentMaterial===b.dataset.del){currentMaterial=null;document.getElementById('studyCard').innerHTML='<h3>3. Área de estudo</h3><div class="empty">Escolha um material da biblioteca para começar.</div>'}loadLib()}})}
+async function extractFile(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(ext==='txt'||ext==='md') return await file.text();
+ if(ext==='pdf'){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  if(!window.pdfjsLib) throw Error('Não foi possível carregar o leitor de PDF. Confira a conexão e tente novamente.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out='';
+  for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),c=await p.getTextContent();out+=`\n\n[Página ${i}]\n`+c.items.map(x=>x.str).join(' ')}
+  return out;
+ }
+ if(ext==='docx'){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
+  if(!window.mammoth) throw Error('Não foi possível carregar o leitor de Word.');
+  const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value;
+ }
+ if(ext==='pptx'){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  const zip=await JSZip.loadAsync(await file.arrayBuffer());const names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/slide(\d+)/)[1])-parseInt(b.match(/slide(\d+)/)[1]));let out='';
+  for(let i=0;i<names.length;i++){const xml=await zip.files[names[i]].async('text'),doc=new DOMParser().parseFromString(xml,'text/xml');out+=`\n\n[Slide ${i+1}]\n`+Array.from(doc.getElementsByTagName('a:t')).map(n=>n.textContent).join(' ')}
+  return out;
+ }
+ throw Error('Formato não suportado. Use PDF, PPTX, DOCX, TXT ou MD.');
+}
+function loadScript(src){return new Promise((resolve,reject)=>{if([...document.scripts].some(s=>s.src===src))return setTimeout(resolve,100);const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('Falha ao carregar biblioteca externa'));document.head.appendChild(s)})}
+document.getElementById('saveMaterial').onclick=async()=>{
+ const subject=document.getElementById('subjectName').value.trim(),topic=document.getElementById('topicName').value.trim(),manual=document.getElementById('manualText').value.trim(),files=[...document.getElementById('fileInput').files];
+ const status=document.getElementById('saveStatus');status.textContent='';
+ if(!topic||(!manual&&!files.length)){status.textContent='Informe o assunto e adicione um arquivo ou texto.';return}
+ const btn=document.getElementById('saveMaterial');btn.disabled=true;btn.textContent='Lendo material...';
+ try{
+  let texts=[];for(const f of files){status.textContent='Extraindo texto de '+f.name+'...';texts.push(`\n\n===== ${f.name} =====\n`+(await extractFile(f)))}
+  const content=[manual,...texts].filter(Boolean).join('\n\n');
+  if(!content.trim())throw Error('Não foi encontrado texto selecionável. Se for um PDF escaneado ou imagem, copie o texto ou use o campo de anotações.');
+  const m={id:id(),subject,topic,title:topic,content,kind:files.length?files.map(f=>f.name).join(', '):'Anotações',created:Date.now(),cards:[]};
+  await putMaterial(m);status.textContent='Material salvo! Ele já está na sua biblioteca.';document.getElementById('manualText').value='';document.getElementById('fileInput').value='';await loadLib();
+ }catch(e){status.textContent='Não foi possível salvar: '+e.message}
+ finally{btn.disabled=false;btn.textContent='Salvar material'}
+};
+document.getElementById('clearForm').onclick=()=>{['subjectName','topicName','manualText'].forEach(x=>document.getElementById(x).value='');document.getElementById('fileInput').value='';document.getElementById('saveStatus').textContent=''};
+function chunks(text){return text.split(/\n{2,}/).map(x=>x.trim()).filter(x=>x.length>20)}
+async function openStudy(mid){const m=(await allMaterials()).find(x=>x.id===mid);if(!m)return;currentMaterial=mid;currentChunk=0;renderStudy(m)}
+function renderStudy(m){
+ const parts=chunks(m.content),safeParts=parts.length?parts:[m.content],el=document.getElementById('studyCard');
+ const cards=m.cards||[];
+ el.innerHTML=`<h3>3. Área de estudo</h3><div class="pill">${esc(m.subject||'Matéria')}</div><h2 style="font-size:20px;margin:8px 0">${esc(m.topic)}</h2><p class="small muted">${safeParts.length} partes de conteúdo · Fonte: material enviado</p>
+ <div class="progress"><span style="width:${Math.round((currentChunk+1)/safeParts.length*100)}%"></span></div>
+ <p class="small muted">Parte ${currentChunk+1} de ${safeParts.length}</p>
+ <div class="studybox" id="studyText">${esc(safeParts[currentChunk]||'')}</div>
+ <div class="actions" style="margin-top:12px"><button class="btn ghost" id="prevChunk" ${currentChunk===0?'disabled':''}>← Anterior</button><button class="btn" id="nextChunk" ${currentChunk===safeParts.length-1?'disabled':''}>Próxima parte →</button></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <h3>Meus flashcards</h3><p class="small muted">Crie perguntas e respostas usando exatamente o conteúdo da aula.</p>
+ <label class="field"><span>Pergunta</span><input id="cardQ" placeholder="Ex.: Qual é o mecanismo descrito no slide?"></label><label class="field"><span>Resposta</span><textarea id="cardA" placeholder="Escreva a resposta conforme o material..."></textarea></label><button class="btn secondary" id="addCard">Adicionar flashcard</button>
+ <div id="cardsArea" style="margin-top:12px"></div>`;
+ el.querySelector('#prevChunk').onclick=()=>{currentChunk--;renderStudy(m)};el.querySelector('#nextChunk').onclick=()=>{currentChunk++;renderStudy(m)};
+ el.querySelector('#addCard').onclick=async()=>{const q=el.querySelector('#cardQ').value.trim(),a=el.querySelector('#cardA').value.trim();if(!q||!a)return alert('Preencha a pergunta e a resposta.');m.cards=m.cards||[];m.cards.push({q,a});await putMaterial(m);renderStudy(m)};
+ const area=el.querySelector('#cardsArea');if(!cards.length){area.innerHTML='<div class="empty">Você ainda não criou flashcards para esta matéria.</div>'}else{area.innerHTML=cards.map((c,i)=>`<details class="item" style="display:block;margin-bottom:8px"><summary><strong>${esc(c.q)}</strong></summary><p>${esc(c.a)}</p><button class="btn danger small" data-rm="${i}">Excluir flashcard</button></details>`).join('');area.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{m.cards.splice(+b.dataset.rm,1);await putMaterial(m);renderStudy(m)})}
+}
+document.getElementById('searchWeb').onclick=()=>{
+ const topic=document.getElementById('webTopic').value.trim(),subject=document.getElementById('webSubject').value.trim(),box=document.getElementById('webResults');if(!topic){box.innerHTML='<p class="muted">Digite um assunto para pesquisar.</p>';return}
+ const q=(subject?subject+' ':'')+topic,enc=encodeURIComponent(q);
+ const links=[
+ ['Google Acadêmico','https://scholar.google.com/scholar?q='+enc,'Artigos e publicações acadêmicas'],
+ ['PubMed','https://pubmed.ncbi.nlm.nih.gov/?term='+enc,'Estudos biomédicos e farmacológicos'],
+ ['SciELO','https://search.scielo.org/?q='+enc,'Artigos científicos em português e espanhol'],
+ ['BVS','https://pesquisa.bvsalud.org/portal/?q='+enc,'Literatura científica em saúde'],
+ ['Anvisa','https://www.google.com/search?q=site%3Agov.br%2Fanvisa+'+enc,'Regulamentos e informações oficiais'],
+ ['Fiocruz','https://www.google.com/search?q=site%3Afiocruz.br+'+enc,'Materiais de pesquisa e saúde']
+ ];
+ box.innerHTML='<h3>Resultados para: '+esc(q)+'</h3>'+links.map(x=>`<div class="resource"><div class="ico">↗</div><div><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><div class="small muted">${x[2]}</div></div></div>`).join('');
+};
+document.getElementById('saveWebNote').onclick=async()=>{
+ const title=document.getElementById('webNoteTitle').value.trim(),content=document.getElementById('webNoteText').value.trim(),status=document.getElementById('webSaveStatus');
+ if(!title||!content){status.textContent='Preencha o título e as anotações.';return}
+ await putMaterial({id:id(),subject:document.getElementById('webSubject').value.trim()||'Estudo pela internet',topic:title,title,content,kind:'Anotações da internet',created:Date.now(),cards:[]});
+ status.textContent='Anotações salvas na biblioteca da aba Material da professora.';document.getElementById('webNoteText').value='';document.getElementById('webNoteTitle').value='';loadLib();
+};
+openDB().then(loadLib).catch(e=>{document.getElementById('materialList').innerHTML='<div class="empty">Seu navegador não permitiu salvar os dados. Tente abrir em um navegador atualizado.</div>'});
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="extra.js"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
