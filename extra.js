@@ -30,5 +30,5 @@ const rows=Object.entries(g);el.innerHTML=rows.length?`<table><tr><th>${adm?'Con
 addTab('uso','⚡ Uso do plano',`<div class="hero"><h2>Uso do plano</h2><p>Quantas análises de caderno você já usou neste mês.</p></div><div class="card"><div id="usoBox"></div><p class="small muted">O limite é definido pelo administrador do app. Ele é separado do plano do Claude.ai.</p></div>`,loadUsage);
 async function loadUsage(){const el=$('#usoBox');if(!ok())return el.innerHTML='<div class="empty">Entre na conta para ver o uso.</div>';const m=new Date().toISOString().slice(0,7),{count}=await sb.from('usage').select('*',{count:'exact',head:true}).eq('user_id',me.id).eq('month',m),lim=profile?.monthly_limit??30,n=count||0;el.innerHTML=`<b>${n} de ${lim}</b> fotos analisadas neste mês<div class="progress" style="margin-top:8px"><span style="width:${Math.min(100,n/lim*100)}%"></span></div>`}
 renderAuth();sb&&sb.auth.onAuthStateChange((_e,s)=>setTimeout(()=>setUser(s?.user||null),0));
-window.AM={sb,addTab,get profile(){return profile}};{const sc=document.createElement('script');sc.src='estudo.js';document.body.append(sc)}
+window.AM={sb,addTab,get profile(){return profile}};{const sc=document.createElement('script');sc.src='estudo2.js?v=3';document.body.append(sc)}
 })();
