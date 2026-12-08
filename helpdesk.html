@@ -32,10 +32,17 @@
   </div>
   <div id="painel" hidden>
     <section class="cartao">
-      <div class="topo-lista"><h2>Chamados</h2><button class="btn btn-claro" id="exportar">Exportar CSV</button></div>
+      <div class="topo-lista"><h2>Chamados abertos</h2><button class="btn btn-claro" id="exportar">Exportar CSV</button></div>
       <div class="tabela-wrap"><table>
         <thead><tr><th>Id</th><th>Título</th><th>Descrição</th><th>Prioridade</th><th>Status</th><th>Ação</th></tr></thead>
         <tbody id="lista"></tbody>
+      </table></div>
+    </section>
+    <section class="cartao">
+      <h2>Histórico (resolvidos)</h2>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Id</th><th>Título</th><th>Descrição</th><th>Prioridade</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody id="historico"></tbody>
       </table></div>
     </section>
   </div>
@@ -66,7 +73,7 @@ async function carregar() {
   const { data, error } = await sb.rpc("ver_chamados", { nome: nomeAdm });
   if (error) return mostrarAviso("Erro ao carregar: " + error.message, "erro");
   tickets = data;
-  $("lista").innerHTML = tickets.length ? tickets.map(t => `
+  const linha = t => `
     <tr>
       <td>${t.id}</td>
       <td>${esc(t.titulo)}</td>
@@ -74,7 +81,13 @@ async function carregar() {
       <td><span class="badge prio-${t.prioridade}">${prioridades[t.prioridade]}</span></td>
       <td><span class="badge status-${t.status}">${statusNomes[t.status]}</span></td>
       <td><button class="btn btn-claro btn-pequeno" onclick="mudarStatus(${t.id}, ${t.status === 0 ? 1 : 0})">${t.status === 0 ? "Marcar como Resolvido" : "Reabrir"}</button></td>
-    </tr>`).join("") : '<tr><td colspan="6" class="vazio">Nenhum chamado cadastrado ainda.</td></tr>';
+    </tr>`;
+  const preencher = (id, status, vazio) => {
+    const itens = tickets.filter(t => t.status === status);
+    $(id).innerHTML = itens.length ? itens.map(linha).join("") : `<tr><td colspan="6" class="vazio">${vazio}</td></tr>`;
+  };
+  preencher("lista", 0, "Nenhum chamado aberto.");
+  preencher("historico", 1, "Nenhum chamado resolvido ainda.");
 }
 
 async function mudarStatus(id, status) {
@@ -103,7 +116,14 @@ $("exportar").onclick = () => {
   a.click();
 };
 
-$("admBtn").onclick = () => { $("admLogin").hidden = !$("admLogin").hidden; $("painel").hidden = true; };
+let logado = false;
+$("admBtn").onclick = () => {
+  const entrando = $("admLogin").hidden && $("painel").hidden;
+  $("admLogin").hidden = !entrando;
+  $("painel").hidden = true;
+  $("app").hidden = entrando || !logado;
+  $("admBtn").textContent = entrando ? "✕ Sair do ADM" : "🔒 ADM";
+};
 
 $("entrar").onclick = () => {
   nomeAdm = $("nome").value.trim().toLowerCase();
@@ -119,8 +139,9 @@ $("entrar").onclick = () => {
     $("login").innerHTML = 'Entre na sua conta no <a href="./">Aprenda+</a> para abrir um chamado.';
     return;
   }
+  logado = true;
   $("login").hidden = true;
-  $("app").hidden = false;
+  $("app").hidden = !$("admLogin").hidden || !$("painel").hidden;
 })();
 </script>
 </body>
